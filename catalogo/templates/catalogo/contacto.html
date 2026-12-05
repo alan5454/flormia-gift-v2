@@ -14,5 +14,13 @@
       <a class="btn" href="{{ instagram }}" target="_blank" rel="noopener">Instagram</a>
     </dd>
   </dl>
+
+  <div class="mapa">
+    {% if mapa_src %}
+    <iframe src="{{ mapa_src }}" title="Mapa de la ubicación de Flormia Gift en Google Maps" width="100%" height="350"
+            style="border:0" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    {% endif %}
+    <a class="btn" href="{{ google_maps_url }}" target="_blank" rel="noopener">Abrir en Google Maps</a>
+  </div>
 </section>
 {% endblock %}

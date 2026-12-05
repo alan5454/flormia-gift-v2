@@ -1,5 +1,6 @@
 from django.contrib import messages
 from django.contrib.auth import login, logout
+import re
 from urllib.parse import quote
 
 from django import forms
@@ -12,7 +13,7 @@ from django.utils import timezone
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
 
-from .models import Contacto, Favorito, ItemPedido, Pedido, Ramo, TipoFlor
+from .models import MAPA_EMBED_POR_DEFECTO, Contacto, Favorito, ItemPedido, Pedido, Ramo, TipoFlor
 
 MAX_POR_RAMO = 50
 
@@ -20,6 +21,8 @@ MAX_POR_RAMO = 50
 DIRECCION = "C. Mexicali 9021, Magisterial, 22470 Tijuana, B.C."
 FACEBOOK = "https://www.facebook.com/share/18A2WsrtXo/?mibextid=wwXIfr"
 INSTAGRAM = "https://www.instagram.com/flormia_gift?evlk=MWF1ZjA5bnFwbHp0bA=="
+GOOGLE_MAPS_URL = "https://maps.app.goo.gl/89q8dYodAQjtkzys7"
+MAPA_PREFIJO = "https://www.google.com/maps/embed"
 
 
 # ---------- Utilidades ----------
@@ -128,10 +131,21 @@ def detalle_ramo(request, ramo_id):
     })
 
 
+def _mapa_src(valor):
+    """URL segura para el <iframe>: acepta la URL de inserción o el código <iframe> completo."""
+    valor = (valor or "").strip()
+    if "<iframe" in valor.lower():
+        m = re.search(r'src\s*=\s*["\']([^"\']+)["\']', valor, re.IGNORECASE)
+        valor = m.group(1).strip() if m else ""
+    return valor if valor.startswith(MAPA_PREFIJO) else ""
+
+
 def contacto(request):
     datos = Contacto.objects.first()
     return render(request, "catalogo/contacto.html", {
         "seccion": "contacto",
+        "mapa_src": _mapa_src(datos.mapa_embed if datos else MAPA_EMBED_POR_DEFECTO),
+        "google_maps_url": GOOGLE_MAPS_URL,
         "contacto": datos,
         "direccion": (datos and datos.direccion) or DIRECCION,
         "facebook": (datos and datos.facebook) or FACEBOOK,

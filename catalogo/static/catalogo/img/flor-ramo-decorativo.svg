@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 680" width="500" height="680" preserveAspectRatio="xMidYMax meet">
+  <defs>
+    <g id="flor">
+      <ellipse cx="0" cy="-27" rx="13" ry="27" transform="rotate(0)"/><ellipse cx="0" cy="-27" rx="13" ry="27" transform="rotate(45)"/><ellipse cx="0" cy="-27" rx="13" ry="27" transform="rotate(90)"/><ellipse cx="0" cy="-27" rx="13" ry="27" transform="rotate(135)"/><ellipse cx="0" cy="-27" rx="13" ry="27" transform="rotate(180)"/><ellipse cx="0" cy="-27" rx="13" ry="27" transform="rotate(225)"/><ellipse cx="0" cy="-27" rx="13" ry="27" transform="rotate(270)"/><ellipse cx="0" cy="-27" rx="13" ry="27" transform="rotate(315)"/>
+      <circle r="13" fill="#FBE6DA" stroke="#D4877F" stroke-opacity=".6" stroke-width="1.4"/>
+      <circle r="5" fill="#D4877F"/>
+    </g>
+  </defs>
+    <path d="M250 640 Q250 430 250 140" fill="none" stroke="#A9AE8A" stroke-width="5" stroke-linecap="round"/>
+  <path d="M250 640 Q170 472 132 225" fill="none" stroke="#A9AE8A" stroke-width="5" stroke-linecap="round"/>
+  <path d="M250 640 Q333 476 372 232" fill="none" stroke="#A9AE8A" stroke-width="5" stroke-linecap="round"/>
+  <path d="M250 640 Q209 519 190 318" fill="none" stroke="#A9AE8A" stroke-width="5" stroke-linecap="round"/>
+  <path d="M250 640 Q296 529 318 338" fill="none" stroke="#A9AE8A" stroke-width="5" stroke-linecap="round"/>
+  <path d="M250 640 Q145 532 96 345" fill="none" stroke="#A9AE8A" stroke-width="5" stroke-linecap="round"/>
+  <path d="M250 640 Q357 536 408 352" fill="none" stroke="#A9AE8A" stroke-width="5" stroke-linecap="round"/>
+  <g transform="translate(150 470) rotate(-38)"><path d="M0 0 C-26 -34 -22 -86 0 -118 C22 -86 26 -34 0 0Z" fill="#A9AE8A"/><path d="M0 -6 L0 -104" stroke="#8F9570" stroke-width="2" fill="none"/></g>
+  <g transform="translate(352 466) rotate(38)"><path d="M0 0 C-26 -34 -22 -86 0 -118 C22 -86 26 -34 0 0Z" fill="#A9AE8A"/><path d="M0 -6 L0 -104" stroke="#8F9570" stroke-width="2" fill="none"/></g>
+  <g transform="translate(205 420) rotate(-62)"><path d="M0 0 C-26 -34 -22 -86 0 -118 C22 -86 26 -34 0 0Z" fill="#C5CBA9"/><path d="M0 -6 L0 -104" stroke="#8F9570" stroke-width="2" fill="none"/></g>
+  <g transform="translate(300 415) rotate(62)"><path d="M0 0 C-26 -34 -22 -86 0 -118 C22 -86 26 -34 0 0Z" fill="#C5CBA9"/><path d="M0 -6 L0 -104" stroke="#8F9570" stroke-width="2" fill="none"/></g>
+  <g transform="translate(132 440) rotate(-62)"><path d="M0 0 C-26 -34 -22 -86 0 -118 C22 -86 26 -34 0 0Z" fill="#C5CBA9"/><path d="M0 -6 L0 -104" stroke="#8F9570" stroke-width="2" fill="none"/></g>
+  <g transform="translate(370 440) rotate(62)"><path d="M0 0 C-26 -34 -22 -86 0 -118 C22 -86 26 -34 0 0Z" fill="#C5CBA9"/><path d="M0 -6 L0 -104" stroke="#8F9570" stroke-width="2" fill="none"/></g>
+  <g transform="translate(250 500) rotate(-12)"><path d="M0 0 C-26 -34 -22 -86 0 -118 C22 -86 26 -34 0 0Z" fill="#A9AE8A"/><path d="M0 -6 L0 -104" stroke="#8F9570" stroke-width="2" fill="none"/></g>
+  <use href="#flor" transform="translate(250 140) scale(1.55)" fill="#D4877F" stroke="#D4877F" stroke-opacity=".55" stroke-width="1.4"/>
+  <use href="#flor" transform="translate(132 225) scale(1.25)" fill="#F3D5D0" stroke="#D4877F" stroke-opacity=".55" stroke-width="1.4"/>
+  <use href="#flor" transform="translate(372 232) scale(1.3)" fill="#DCD0EA" stroke="#D4877F" stroke-opacity=".55" stroke-width="1.4"/>
+  <use href="#flor" transform="translate(190 318) scale(1.05)" fill="#FBE6DA" stroke="#D4877F" stroke-opacity=".55" stroke-width="1.4"/>
+  <use href="#flor" transform="translate(318 338) scale(1.15)" fill="#D4877F" stroke="#D4877F" stroke-opacity=".55" stroke-width="1.4"/>
+  <use href="#flor" transform="translate(96 345) scale(0.85)" fill="#DCD0EA" stroke="#D4877F" stroke-opacity=".55" stroke-width="1.4"/>
+  <use href="#flor" transform="translate(408 352) scale(0.85)" fill="#F3D5D0" stroke="#D4877F" stroke-opacity=".55" stroke-width="1.4"/>
+  <path d="M196 585 Q250 606 304 585 L310 625 Q250 648 190 625Z" fill="#F3D5D0" stroke="#D4877F" stroke-opacity=".6" stroke-width="1.6"/>
+  <path d="M250 603 C226 582 200 586 206 604 C212 620 240 612 250 603 C260 612 288 620 294 604 C300 586 274 582 250 603Z" fill="#D4877F" fill-opacity=".85"/>
+</svg>

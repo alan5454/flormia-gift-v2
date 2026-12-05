@@ -1,12 +1,19 @@
 {% extends "catalogo/base.html" %}
+{% load static %}
+{% block clase_body %}pagina-inicio{% endblock %}
 {% block contenido %}
 <section class="hero" id="inicio">
   <span class="mancha rosa"></span><span class="mancha lavanda"></span><span class="mancha salvia"></span>
-  <h1>Convierte un día ordinario en uno especial</h1>
-  <p>Catálogo de flores y arreglos</p>
-  <div class="acciones">
-    <a class="btn" href="{% url 'catalogo:catalogo' %}#ramos">Ver ramos</a>
-    <a class="btn btn-suave" href="{% url 'catalogo:catalogo' %}#flores">Ver flores</a>
+  <img class="hero-flor" src="{% static 'catalogo/img/flor-ramo-decorativo.svg' %}" alt="" aria-hidden="true" width="500" height="680" decoding="async">
+  <div class="hero-contenido">
+    <h1>Convierte un día ordinario en uno especial</h1>
+    <div class="hero-pie">
+      <p>Catálogo de flores y arreglos</p>
+      <div class="acciones">
+        <a class="btn" href="{% url 'catalogo:catalogo' %}#ramos">Ver ramos</a>
+        <a class="btn btn-suave" href="{% url 'catalogo:catalogo' %}#flores">Ver flores</a>
+      </div>
+    </div>
   </div>
 </section>
 {% endblock %}

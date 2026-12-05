@@ -6,10 +6,10 @@
   <title>{% block titulo %}Flormia Gift · Catálogo floral{% endblock %}</title>
   <meta name="description" content="Ramos y flores para convertir un día ordinario en uno especial.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{% static 'catalogo/css/styles.css' %}">
 </head>
-<body>
+<body class="{% block clase_body %}{% endblock %}">
 <header class="barra">
   <a class="marca" href="{% url 'catalogo:inicio' %}">Flormia Gift</a>
   <nav aria-label="Secciones">

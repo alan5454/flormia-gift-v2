@@ -3,7 +3,7 @@ from django.core.management import call_command
 from django.test import TestCase
 from django.urls import reverse
 
-from catalogo.models import Contacto, Favorito, ItemPedido, Pedido, Ramo, TipoFlor
+from catalogo.models import MAPA_EMBED_POR_DEFECTO, Contacto, Favorito, ItemPedido, Pedido, Ramo, TipoFlor
 
 User = get_user_model()
 
@@ -286,3 +286,81 @@ class InspeccionarRamoTests(Base):
         r = self.client.get(self.url, secure=True)
         self.assertContains(r, "Te gusta")
         self.assertContains(r, "En tus pedidos: 1")
+
+
+MAPA_URL_EXACTA = (
+    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3363.342344589897!2d-116.90261643471327!3d32.54370742916644"
+    "!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80d947004e0b7bc7%3A0x252f621244cb005d"
+    "!2sFloreria%20y%20papeler%C3%ADa!5e0!3m2!1ses!2smx!4v1796455063775!5m2!1ses!2smx"
+)
+
+
+class PortadaTests(Base):
+    def test_portada_una_sola_vista_con_flor_decorativa(self):
+        r = self.get("inicio")
+        html = r.content.decode()
+        self.assertIn('<body class="pagina-inicio">', html)
+        self.assertContains(r, 'class="hero-flor"')
+        self.assertContains(r, "flor-ramo-decorativo.svg")
+        self.assertContains(r, 'alt="" aria-hidden="true"')
+        self.assertContains(r, "Ver ramos")
+        self.assertContains(r, "Ver flores")
+        self.assertNotContains(r, "Ramo Dulce Amanecer")
+
+    def test_otras_pantallas_no_son_portada(self):
+        for nombre in ("catalogo", "contacto", "cuenta"):
+            self.assertNotIn("pagina-inicio", self.get(nombre).content.decode())
+
+    def test_svg_decorativo_existe_y_es_valido(self):
+        from pathlib import Path
+        import xml.etree.ElementTree as ET
+        ruta = Path(__file__).resolve().parent / "static" / "catalogo" / "img" / "flor-ramo-decorativo.svg"
+        self.assertEqual(ET.parse(ruta).getroot().tag, "{http://www.w3.org/2000/svg}svg")
+
+    def test_css_portada(self):
+        from pathlib import Path
+        css = (Path(__file__).resolve().parent / "static" / "catalogo" / "css" / "styles.css").read_text(encoding="utf-8")
+        for t in ("pointer-events:none", "overflow:hidden", "max-width:768px"):
+            self.assertIn(t, css)
+
+
+class MapaContactoTests(Base):
+    def setUp(self):
+        call_command("cargar_datos")
+        self.contacto = Contacto.objects.get()
+
+    def test_valor_por_defecto_exacto(self):
+        self.assertEqual(MAPA_EMBED_POR_DEFECTO, MAPA_URL_EXACTA)
+        self.assertEqual(self.contacto.mapa_embed, MAPA_URL_EXACTA)
+
+    def test_carga_de_datos_no_pisa_el_mapa_editado(self):
+        Contacto.objects.update(mapa_embed="")
+        call_command("cargar_datos")
+        self.assertEqual(Contacto.objects.get().mapa_embed, "")
+
+    def test_iframe_y_boton_de_google_maps(self):
+        r = self.get("contacto")
+        self.assertContains(r, "<iframe")
+        self.assertContains(r, 'loading="lazy"')
+        self.assertContains(r, 'referrerpolicy="strict-origin-when-cross-origin"')
+        self.assertContains(r, 'width="100%" height="350"')
+        self.assertContains(r, "!2sFloreria%20y%20papeler%C3%ADa!5e0")
+        self.assertContains(r, 'href="https://maps.app.goo.gl/89q8dYodAQjtkzys7" target="_blank"')
+        self.assertContains(r, "Abrir en Google Maps")
+
+    def test_mapa_vacio_oculta_iframe_pero_deja_el_boton(self):
+        Contacto.objects.update(mapa_embed="")
+        r = self.get("contacto")
+        self.assertNotContains(r, "<iframe")
+        self.assertContains(r, "https://maps.app.goo.gl/89q8dYodAQjtkzys7")
+
+    def test_acepta_codigo_iframe_pegado(self):
+        Contacto.objects.update(mapa_embed='<iframe src="%s" width="600" height="450"></iframe>' % MAPA_URL_EXACTA)
+        self.assertContains(self.get("contacto"), "!2sFloreria%20y%20papeler%C3%ADa!5e0")
+
+    def test_rechaza_urls_que_no_son_de_google_maps(self):
+        for malo in ("javascript:alert(1)", "https://sitio-malo.example/mapa", '<iframe src="https://malo.example/"></iframe>'):
+            Contacto.objects.update(mapa_embed=malo)
+            r = self.get("contacto")
+            self.assertNotContains(r, "<iframe")
+            self.assertNotContains(r, "malo.example")

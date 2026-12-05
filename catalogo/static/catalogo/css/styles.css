@@ -24,11 +24,21 @@ h3{font-size:1.4rem;color:var(--salvia)}
 .barra nav a:hover,.barra nav a.activo{color:var(--rosa)}
 .barra nav a.activo{border-bottom:2px solid var(--rosa)}
 
-/* Hero */
-.hero{position:relative;overflow:hidden;min-height:78vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:1.2rem;padding:clamp(2rem,7vw,6rem)}
+/* Hero: portada de una sola vista (sin scroll en escritorio) */
+.hero{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(1.5rem,4vw,3rem) clamp(1.5rem,6vw,6rem)}
 .hero>*{position:relative;z-index:1}
-.hero h1{font-size:clamp(3rem,9vw,7rem);max-width:10ch}
-.hero p{font-size:1.2rem}
+.hero-contenido{width:100%;max-width:min(100%,64rem);display:flex;flex-direction:column;gap:1.4rem}
+.hero h1{font-size:clamp(1.9rem,3.8vw,3.3rem);font-weight:300;letter-spacing:.01em;line-height:1.15;max-width:26ch}
+.hero p{font-size:1.15rem}
+.hero-pie{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 2rem}
+.hero .acciones{margin:0}
+.hero>.hero-flor{position:absolute;z-index:0;right:clamp(0px,3vw,4rem);bottom:0;height:min(100%,760px);width:auto;max-width:46%;object-fit:contain;object-position:right bottom;
+  opacity:.34;pointer-events:none;user-select:none;
+  -webkit-mask-image:radial-gradient(ellipse 75% 70% at 60% 55%,#000 35%,transparent 100%);mask-image:radial-gradient(ellipse 75% 70% at 60% 55%,#000 35%,transparent 100%)}
+body.pagina-inicio{height:100vh;height:100dvh;overflow:hidden}
+.pagina-inicio main{min-height:0;display:flex;flex-direction:column}
+.pagina-inicio .hero{flex:1;min-height:0}
+.pagina-inicio .pie{display:none}
 .mancha{position:absolute;z-index:0!important;width:380px;height:300px;border-radius:50%;filter:blur(45px);opacity:.75}
 .mancha.rosa{background:var(--rosa-suave);top:-90px;right:-80px}
 .mancha.lavanda{background:var(--lavanda);right:12%;bottom:-120px}
@@ -121,6 +131,11 @@ a.pill{text-decoration:none;display:inline-block}
 .detalle-info{display:grid;gap:1rem}
 .detalle-info h2{margin:0}
 
+/* Mapa de contacto */
+.mapa{margin-top:1.8rem}
+.mapa iframe{display:block;width:100%;height:350px;border:0;border-radius:12px;box-shadow:0 0 0 1px var(--rosa-suave)}
+.mapa .btn{margin-top:1rem}
+
 /* Contacto y pie */
 .contacto{display:grid;grid-template-columns:9rem 1fr;gap:.8rem 1rem;margin-top:1.5rem;max-width:620px}
 .contacto dt{font-family:var(--titulo);font-size:1.25rem;color:var(--salvia)}
@@ -128,6 +143,19 @@ a.pill{text-decoration:none;display:inline-block}
 .contacto dd.redes{display:flex;flex-wrap:wrap;gap:.7rem;background:none;padding:0}
 .pie{text-align:center;padding:2rem 1rem;background:var(--durazno);font-size:.95rem}
 
+@media (max-height:480px){
+  body.pagina-inicio{height:auto;min-height:100vh;overflow:visible}
+}
+@media (max-width:768px){
+  body.pagina-inicio{height:auto;min-height:100vh;overflow:visible}
+  .pagina-inicio main{display:flex}
+  .hero{padding:2rem 1.25rem}
+  .hero h1{font-size:clamp(1.7rem,7vw,2.2rem);max-width:none}
+  .hero>.hero-flor{height:62%;max-width:78%;right:-12%;opacity:.26}
+  .hero-pie{flex-direction:column;align-items:flex-start}
+  .hero .acciones .btn{padding:.65rem 1.3rem}
+  .mapa iframe{height:300px}
+}
 @media (max-width:800px){
   .personaliza,.catalogo-grid{grid-template-columns:1fr}
   .panel-pedido{max-height:none}

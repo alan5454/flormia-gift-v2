@@ -6,6 +6,13 @@ from django.templatetags.static import static
 
 IMAGEN_POR_DEFECTO = "catalogo/img/flor-rosa.svg"
 
+# Mapa de Google Maps (modo "insertar") del local; editable en /admin/ → Contacto.
+MAPA_EMBED_POR_DEFECTO = (
+    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3363.342344589897!2d-116.90261643471327"
+    "!3d32.54370742916644!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80d947004e0b7bc7"
+    "%3A0x252f621244cb005d!2sFloreria%20y%20papeler%C3%ADa!5e0!3m2!1ses!2smx!4v1796455063775!5m2!1ses!2smx"
+)
+
 
 class Ordenable(models.Model):
     nombre = models.CharField(max_length=100, unique=True)
@@ -59,6 +66,11 @@ class Contacto(models.Model):
     direccion = models.CharField("dirección", max_length=250, blank=True)
     facebook = models.URLField(max_length=300, blank=True)
     instagram = models.URLField(max_length=300, blank=True)
+    mapa_embed = models.TextField(
+        "mapa de Google Maps (URL de inserción)", blank=True, default=MAPA_EMBED_POR_DEFECTO,
+        help_text="URL de «Compartir → Insertar un mapa» (también sirve pegar el código <iframe>). "
+                  "Déjalo vacío para ocultar el mapa.",
+    )
 
     def __str__(self):
         return "Datos de contacto"
