@@ -4,7 +4,6 @@ import re
 from urllib.parse import quote
 
 from django import forms
-from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
 from django.db import transaction
 from django.db.models import F
 from django.shortcuts import get_object_or_404, redirect, render
@@ -13,6 +12,7 @@ from django.utils import timezone
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
 
+from .forms import LoginForm, RegistroForm
 from .models import MAPA_EMBED_POR_DEFECTO, Contacto, Favorito, ItemPedido, Pedido, Ramo, TipoFlor
 
 MAX_POR_RAMO = 50
@@ -168,16 +168,16 @@ def cuenta(request):
             "cantidad_total": sum(i.cantidad for i in items),
         })
 
-    form_login, form_registro = AuthenticationForm(request), UserCreationForm()
+    form_login, form_registro = LoginForm(request), RegistroForm()
     if request.method == "POST":
         if request.POST.get("accion") == "registro":
-            form_registro = UserCreationForm(request.POST)
+            form_registro = RegistroForm(request.POST)
             if form_registro.is_valid():
                 login(request, form_registro.save())
                 messages.success(request, "¡Cuenta creada! Bienvenida a Flormia Gift.")
                 return redirect(_siguiente(request, reverse("catalogo:cuenta")))
         else:
-            form_login = AuthenticationForm(request, data=request.POST)
+            form_login = LoginForm(request, data=request.POST)
             if form_login.is_valid():
                 login(request, form_login.get_user())
                 return redirect(_siguiente(request, reverse("catalogo:cuenta")))

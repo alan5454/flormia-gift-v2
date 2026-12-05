@@ -1,0 +1,15 @@
+{# Formulario de inicio de sesión (con correo electrónico). Se incluye en cuenta.html #}
+    <form method="post" class="resumen" action="{% url 'catalogo:cuenta' %}">
+      {% csrf_token %}
+      <input type="hidden" name="accion" value="login">
+      <input type="hidden" name="next" value="{{ next }}">
+      <h3>Ya tengo cuenta</h3>
+      {% for e in form_login.non_field_errors %}<p class="error">{{ e }}</p>{% endfor %}
+      {% for campo in form_login %}
+      <label class="campo" for="{{ campo.id_for_label }}">{{ campo.label }}
+        {{ campo }}
+        {% for e in campo.errors %}<span class="error">{{ e }}</span>{% endfor %}
+      </label>
+      {% endfor %}
+      <button type="submit" class="btn">Iniciar sesión</button>
+    </form>

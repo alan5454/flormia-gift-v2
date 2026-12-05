@@ -75,6 +75,10 @@ DATABASES = {
     )
 }
 
+# Usuario propio: inicia sesión con correo (único); el nombre puede repetirse.
+AUTH_USER_MODEL = "catalogo.Usuario"
+AUTHENTICATION_BACKENDS = ["catalogo.backends.EmailBackend"]
+
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
     {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"},

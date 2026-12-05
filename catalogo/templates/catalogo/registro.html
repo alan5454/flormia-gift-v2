@@ -1,0 +1,15 @@
+{# Formulario de registro: nombre, correo y contraseña. Se incluye en cuenta.html #}
+    <form method="post" class="resumen" action="{% url 'catalogo:cuenta' %}">
+      {% csrf_token %}
+      <input type="hidden" name="accion" value="registro">
+      <input type="hidden" name="next" value="{{ next }}">
+      <h3>Crear cuenta nueva</h3>
+      {% for campo in form_registro %}
+      <label class="campo" for="{{ campo.id_for_label }}">{{ campo.label }}
+        {{ campo }}
+        {% for e in campo.errors %}<span class="error">{{ e }}</span>{% endfor %}
+        {% if campo.help_text %}<span class="ayuda">{{ campo.help_text|safe }}</span>{% endif %}
+      </label>
+      {% endfor %}
+      <button type="submit" class="btn">Crear cuenta</button>
+    </form>

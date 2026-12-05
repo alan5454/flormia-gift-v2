@@ -1,6 +1,26 @@
 from django.contrib import admin
+from django.contrib.auth.admin import UserAdmin
 
-from .models import Contacto, Favorito, ItemPedido, Pedido, Ramo, TipoFlor
+from .forms import UsuarioAdminChangeForm, UsuarioAdminCreationForm
+from .models import Contacto, Favorito, ItemPedido, Pedido, Ramo, TipoFlor, Usuario
+
+
+@admin.register(Usuario)
+class UsuarioAdmin(UserAdmin):
+    form = UsuarioAdminChangeForm
+    add_form = UsuarioAdminCreationForm
+    ordering = ("email",)
+    list_display = ("email", "username", "is_staff", "is_active", "date_joined")
+    search_fields = ("email", "username")
+    fieldsets = (
+        (None, {"fields": ("email", "password")}),
+        ("Información personal", {"fields": ("username", "first_name", "last_name")}),
+        ("Permisos", {"fields": ("is_active", "is_staff", "is_superuser", "groups", "user_permissions")}),
+        ("Fechas importantes", {"fields": ("last_login", "date_joined")}),
+    )
+    add_fieldsets = (
+        (None, {"classes": ("wide",), "fields": ("email", "username", "password1", "password2")}),
+    )
 
 
 @admin.register(TipoFlor)

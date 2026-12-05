@@ -1,6 +1,7 @@
 from decimal import Decimal
 
 from django.conf import settings
+from django.contrib.auth.models import AbstractUser, UserManager
 from django.db import models
 from django.templatetags.static import static
 
@@ -12,6 +13,37 @@ MAPA_EMBED_POR_DEFECTO = (
     "!3d32.54370742916644!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80d947004e0b7bc7"
     "%3A0x252f621244cb005d!2sFloreria%20y%20papeler%C3%ADa!5e0!3m2!1ses!2smx!4v1796455063775!5m2!1ses!2smx"
 )
+
+
+class UsuarioManager(UserManager):
+    """El correo es el identificador: obligatorio y siempre guardado en minúsculas."""
+
+    def _create_user(self, username, email, password, **extra_fields):
+        if not email:
+            raise ValueError("El correo electrónico es obligatorio.")
+        return super()._create_user(username, self.normalize_email(email).strip().lower(), password, **extra_fields)
+
+
+class Usuario(AbstractUser):
+    """Cliente o personal. Inicia sesión con su correo; el nombre (username) puede repetirse."""
+    username = models.CharField("nombre", max_length=150)  # sin unique y sin validador de caracteres
+    email = models.EmailField(
+        "correo electrónico", unique=True,
+        error_messages={"unique": "Este correo electrónico ya está registrado. Inicia sesión o usa otro correo."},
+    )
+
+    USERNAME_FIELD = "email"
+    REQUIRED_FIELDS = ["username"]
+
+    objects = UsuarioManager()
+
+    class Meta:
+        verbose_name = "usuario"
+        verbose_name_plural = "usuarios"
+
+    def save(self, *args, **kwargs):
+        self.email = (self.email or "").strip().lower()
+        super().save(*args, **kwargs)
 
 
 class Ordenable(models.Model):

@@ -4,7 +4,7 @@
 {% if user.is_authenticated %}
 <section class="seccion" id="cuenta">
   <div class="cuenta-cab">
-    <h2>Hola, {{ user.get_username }}</h2>
+    <h2>Hola, {{ user.username }}</h2>
     <form method="post" action="{% url 'catalogo:salir' %}">
       {% csrf_token %}
       <button type="submit" class="btn btn-suave">Cerrar sesión</button>
@@ -80,35 +80,9 @@
   <h2>Iniciar sesión</h2>
   <p>Entra o crea tu cuenta para guardar tus ramos favoritos y tus pedidos.</p>
   <div class="personaliza formularios">
-    <form method="post" class="resumen" action="{% url 'catalogo:cuenta' %}">
-      {% csrf_token %}
-      <input type="hidden" name="accion" value="login">
-      <input type="hidden" name="next" value="{{ next }}">
-      <h3>Ya tengo cuenta</h3>
-      {% for e in form_login.non_field_errors %}<p class="error">{{ e }}</p>{% endfor %}
-      {% for campo in form_login %}
-      <label class="campo" for="{{ campo.id_for_label }}">{{ campo.label }}
-        {{ campo }}
-        {% for e in campo.errors %}<span class="error">{{ e }}</span>{% endfor %}
-      </label>
-      {% endfor %}
-      <button type="submit" class="btn">Iniciar sesión</button>
-    </form>
+    {% include "catalogo/login.html" %}
 
-    <form method="post" class="resumen" action="{% url 'catalogo:cuenta' %}">
-      {% csrf_token %}
-      <input type="hidden" name="accion" value="registro">
-      <input type="hidden" name="next" value="{{ next }}">
-      <h3>Crear cuenta nueva</h3>
-      {% for campo in form_registro %}
-      <label class="campo" for="{{ campo.id_for_label }}">{{ campo.label }}
-        {{ campo }}
-        {% for e in campo.errors %}<span class="error">{{ e }}</span>{% endfor %}
-        {% if campo.help_text %}<span class="ayuda">{{ campo.help_text|safe }}</span>{% endif %}
-      </label>
-      {% endfor %}
-      <button type="submit" class="btn">Crear cuenta</button>
-    </form>
+    {% include "catalogo/registro.html" %}
   </div>
 </section>
 {% endif %}
